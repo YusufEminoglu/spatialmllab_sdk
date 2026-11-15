@@ -28,6 +28,12 @@ pip install "spatialmllab[sklearn]"     # + scikit-learn tree engine
 pip install "spatialmllab[geo]"         # + shapely / geopandas adapters
 ```
 
+Until the first PyPI release, install from GitLab:
+
+```bash
+pip install "spatialmllab @ git+https://gitlab.com/geophilo1/spatialmllab_sdk.git"
+```
+
 Requires Python 3.9 or newer. Coordinates must be in a projected CRS in metres.
 
 ## Quickstart
@@ -220,6 +226,11 @@ See also [CITATION.cff](https://gitlab.com/geophilo1/spatialmllab_sdk/-/blob/mai
 
 - [spatialcv](https://pypi.org/project/spatialcv/): scikit-learn compatible spatial cross-validation splitters (blocks, clusters, buffers, NNDM, kNNDM).
 - [spatialsample](https://pypi.org/project/spatialsample/): design-based spatial sampling (GRTS, BAS, LPM) and map accuracy estimation.
+
+## Contributing
+
+Bug reports, questions and merge requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+The project follows a [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

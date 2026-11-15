@@ -7,3 +7,5 @@ include src/spatialmllab/py.typed
 recursive-include src/spatialmllab *.py
 recursive-include tests *.py *.csv *.json
 recursive-include examples *.py
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
