@@ -1,0 +1,72 @@
+# CI on every push; PyPI release on a vX.Y.Z tag via PyPI Trusted Publishing (GitLab OIDC).
+# One-time setup on PyPI: Publishing > add a pending publisher of type GitLab with
+# namespace geophilo1, project spatialmllab, top-level pipeline file .gitlab-ci.yml, environment pypi.
+
+stages:
+  - test
+  - build
+  - publish
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+cache:
+  paths:
+    - .cache/pip
+
+.test-template: &test-template
+  stage: test
+  script:
+    - python -m pip install -e ".[dev]"
+    - python -m pytest tests/ -q --cov=spatialmllab --cov-report=term-missing
+
+test:py39:
+  <<: *test-template
+  image: python:3.9
+
+test:py311:
+  <<: *test-template
+  image: python:3.11
+
+test:py313:
+  <<: *test-template
+  image: python:3.13
+
+lint:
+  stage: test
+  image: python:3.13
+  script:
+    - python -m pip install -e ".[dev]"
+    - python -m ruff check src tests
+    - python -m ruff format --check src tests
+    - python -m mypy
+
+build:
+  stage: build
+  image: python:3.13
+  script:
+    - python -m pip install build twine
+    - python -m build
+    - python -m twine check --strict dist/*
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+publish:pypi:
+  stage: publish
+  image: python:3.13
+  needs: [build]
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+  environment:
+    name: pypi
+    url: https://pypi.org/project/spatialmllab/
+  id_tokens:
+    PYPI_ID_TOKEN:
+      aud: pypi
+  script:
+    - python -m pip install "twine>=6.1"
+    # twine 6.1+ exchanges the GitLab OIDC token (PYPI_ID_TOKEN) for a short-lived PyPI token.
+    - python -m twine upload --verbose dist/*

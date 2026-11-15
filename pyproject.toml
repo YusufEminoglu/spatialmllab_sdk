@@ -1,0 +1,133 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatialmllab"
+version = "0.1.0"
+authors = [
+    { name = "Yusuf Eminoğlu", email = "geospacephilo@gmail.com" }
+]
+description = "Spatial machine learning for predictive mapping in NumPy: spatial cross-validation (blocks, clusters, buffered LOO, kNNDM) with distance diagnostics, OLS, random forest with quantile intervals, gradient boosting, GWR and MGWR on shared folds, permutation importance, TreeSHAP, PDP/ALE and the area of applicability."
+keywords = [
+    "spatial-machine-learning",
+    "predictive-mapping",
+    "spatial-cross-validation",
+    "knndm",
+    "area-of-applicability",
+    "dissimilarity-index",
+    "random-forest",
+    "quantile-regression-forest",
+    "gradient-boosting",
+    "gwr",
+    "mgwr",
+    "geographically-weighted-regression",
+    "treeshap",
+    "variogram",
+    "gis",
+]
+readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.21",
+]
+
+[project.optional-dependencies]
+fast = [
+    "scipy>=1.7",
+]
+sklearn = [
+    "scikit-learn>=1.0",
+]
+geo = [
+    "shapely>=2.0",
+    "geopandas>=0.12",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+    "scipy>=1.7",
+    "shapely>=2.0",
+    "geopandas>=0.12",
+]
+
+[project.scripts]
+spatialmllab = "spatialmllab.cli:main"
+
+[project.urls]
+Homepage = "https://gitlab.com/geophilo1/spatialmllab"
+Repository = "https://gitlab.com/geophilo1/spatialmllab"
+Documentation = "https://gitlab.com/geophilo1/spatialmllab#readme"
+Issues = "https://gitlab.com/geophilo1/spatialmllab/-/work_items"
+Changelog = "https://gitlab.com/geophilo1/spatialmllab/-/blob/main/CHANGELOG.md"
+"QGIS plugin" = "https://geophilo.com/zero2spatialml/"
+"SDK dashboard" = "https://geophilo.com/sdk-dashboard/"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+spatialmllab = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+exclude = [
+    "scratch",
+    ".venv",
+    "build",
+    "dist",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "C4"]
+ignore = ["E501", "E741", "B905", "C408"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["C408"]
+
+[tool.mypy]
+files = ["src"]
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets `pytest` run straight from a clone, without an editable install first.
+pythonpath = ["src"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["spatialmllab"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85

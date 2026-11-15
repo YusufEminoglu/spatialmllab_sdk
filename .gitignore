@@ -1,0 +1,37 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging (root-anchored so src/ paths are never ignored)
+/build/
+/dist/
+*.egg-info/
+.eggs/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Testing & linting
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Raster data and outputs created while trying things out
+*.tif
+*.tiff
+*.npy
+*.gpkg
+*.shp
+*.parquet
+
+# IDEs
+.idea/
+.vscode/
+*.swp

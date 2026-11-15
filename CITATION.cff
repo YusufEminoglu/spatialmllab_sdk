@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Eminoğlu"
+    given-names: "Yusuf"
+    email: "geospacephilo@gmail.com"
+    orcid: "https://orcid.org/0009-0005-6000-2934"
+title: "spatialmllab"
+version: "0.1.0"
+date-released: "2026-11-16"
+license: "GPL-2.0-or-later"
+repository-code: "https://gitlab.com/geophilo1/spatialmllab"
+url: "https://pypi.org/project/spatialmllab/"
+abstract: "Spatial machine learning for predictive mapping in NumPy, the analytical core of the QGIS plugin 02SpatialML: spatial cross-validation designs (random k-fold, square and hexagonal blocks, coordinate clusters, buffered leave-one-out, kNNDM) with nearest-neighbour distance diagnostics and the Wasserstein distance; OLS, random forest with quantile regression forest intervals, gradient boosting with split-conformal intervals, GWR and MGWR on shared folds with nested tuning; permutation importance, exact TreeSHAP, partial dependence with ICE and accumulated local effects; the dissimilarity index and area of applicability (Meyer and Pebesma 2021)."
+keywords:
+  - spatial machine learning
+  - predictive mapping
+  - spatial cross-validation
+  - kNNDM
+  - area of applicability
+  - random forest
+  - geographically weighted regression
+  - gis
