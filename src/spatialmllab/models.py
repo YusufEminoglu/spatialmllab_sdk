@@ -138,7 +138,7 @@ class Model:
         self.params = dict(params)
         self.engine = engine
         self.seed = int(seed)
-        self.cv_abs_residuals = None
+        self.cv_abs_residuals: np.ndarray | None = None
         self.schema: dict = {}
 
     @property
@@ -180,6 +180,12 @@ class Model:
 
     def _interval(self, X, xy, level):
         return None, None
+
+    def _fit(self, X, y, xy):
+        raise NotImplementedError
+
+    def predict(self, X, xy=None):
+        raise NotImplementedError
 
 
 def _mtry(value, p, task):
