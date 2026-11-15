@@ -76,11 +76,11 @@ dev = [
 spatialmllab = "spatialmllab.cli:main"
 
 [project.urls]
-Homepage = "https://gitlab.com/geophilo1/spatialmllab"
-Repository = "https://gitlab.com/geophilo1/spatialmllab"
-Documentation = "https://gitlab.com/geophilo1/spatialmllab#readme"
-Issues = "https://gitlab.com/geophilo1/spatialmllab/-/work_items"
-Changelog = "https://gitlab.com/geophilo1/spatialmllab/-/blob/main/CHANGELOG.md"
+Homepage = "https://gitlab.com/geophilo1/spatialmllab_sdk"
+Repository = "https://gitlab.com/geophilo1/spatialmllab_sdk"
+Documentation = "https://gitlab.com/geophilo1/spatialmllab_sdk#readme"
+Issues = "https://gitlab.com/geophilo1/spatialmllab_sdk/-/work_items"
+Changelog = "https://gitlab.com/geophilo1/spatialmllab_sdk/-/blob/main/CHANGELOG.md"
 "QGIS plugin" = "https://geophilo.com/zero2spatialml/"
 "SDK dashboard" = "https://geophilo.com/sdk-dashboard/"
 

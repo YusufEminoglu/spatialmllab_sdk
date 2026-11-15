@@ -1,6 +1,6 @@
 # CI on every push; PyPI release on a vX.Y.Z tag via PyPI Trusted Publishing (GitLab OIDC).
 # One-time setup on PyPI: Publishing > add a pending publisher of type GitLab with
-# namespace geophilo1, project spatialmllab, top-level pipeline file .gitlab-ci.yml, environment pypi.
+# namespace geophilo1, project spatialmllab_sdk, top-level pipeline file .gitlab-ci.yml, environment pypi.
 
 stages:
   - test

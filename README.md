@@ -2,8 +2,8 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/spatialmllab.svg)](https://pypi.org/project/spatialmllab/)
 [![Python versions](https://img.shields.io/pypi/pyversions/spatialmllab.svg)](https://pypi.org/project/spatialmllab/)
-[![pipeline status](https://gitlab.com/geophilo1/spatialmllab/badges/main/pipeline.svg)](https://gitlab.com/geophilo1/spatialmllab/-/pipelines)
-[![License: GPL v2+](https://img.shields.io/badge/License-GPL%20v2%2B-blue.svg)](https://gitlab.com/geophilo1/spatialmllab/-/blob/main/LICENSE)
+[![pipeline status](https://gitlab.com/geophilo1/spatialmllab_sdk/badges/main/pipeline.svg)](https://gitlab.com/geophilo1/spatialmllab_sdk/-/pipelines)
+[![License: GPL v2+](https://img.shields.io/badge/License-GPL%20v2%2B-blue.svg)](https://gitlab.com/geophilo1/spatialmllab_sdk/-/blob/main/LICENSE)
 [![Downloads](https://static.pepy.tech/badge/spatialmllab/month)](https://pepy.tech/project/spatialmllab)
 
 Spatial machine learning for predictive mapping, from sample points to a map with intervals
@@ -210,11 +210,11 @@ same arrays, seeds and options both give the same numbers.
   title   = {spatialmllab},
   year    = {2026},
   version = {0.1.0},
-  url     = {https://gitlab.com/geophilo1/spatialmllab}
+  url     = {https://gitlab.com/geophilo1/spatialmllab_sdk}
 }
 ```
 
-See also [CITATION.cff](https://gitlab.com/geophilo1/spatialmllab/-/blob/main/CITATION.cff).
+See also [CITATION.cff](https://gitlab.com/geophilo1/spatialmllab_sdk/-/blob/main/CITATION.cff).
 
 ## Related Geophilo SDKs
 
@@ -224,4 +224,4 @@ See also [CITATION.cff](https://gitlab.com/geophilo1/spatialmllab/-/blob/main/CI
 ## License
 
 GPL-2.0-or-later, as the QGIS plugin it comes from; see
-[LICENSE](https://gitlab.com/geophilo1/spatialmllab/-/blob/main/LICENSE).
+[LICENSE](https://gitlab.com/geophilo1/spatialmllab_sdk/-/blob/main/LICENSE).
